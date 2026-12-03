@@ -12,9 +12,19 @@ spec:
     parameters:
       shared_buffers: 256MB
       max_slot_wal_keep_size: 1GB
+    pg_hba:
+      - host auth auth all scram-sha-256
+      - host auth all all reject
   resources:
     requests:
       cpu: 250m
       memory: 512Mi
     limits:
       memory: 1Gi
+  managed:
+    roles:
+      - name: auth
+        login: true
+        ensure: present
+        passwordSecret:
+          name: auth-db

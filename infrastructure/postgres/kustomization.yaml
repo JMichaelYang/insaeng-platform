@@ -4,6 +4,8 @@ namespace: postgres
 resources:
   - namespace.yaml
   - cluster.yaml
+  - auth-db.sops.yaml
+  - database-auth.yaml
 components:
   - ../../components/storage-quota
 patches:
