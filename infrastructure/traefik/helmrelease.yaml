@@ -1,0 +1,63 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: traefik
+  namespace: traefik
+spec:
+  interval: 30m
+  timeout: 5m
+  chartRef:
+    kind: OCIRepository
+    name: traefik
+  install:
+    crds: CreateReplace
+    remediation:
+      retries: 3
+  upgrade:
+    crds: CreateReplace
+    remediation:
+      retries: 3
+  values:
+    image:
+      registry: docker.io
+      repository: traefik
+      tag: v3.8.0@sha256:00c9734983e74ae35a1fc18eaee9e9da13f3dde95c4e45b3b8c3b60e0dbd2d17
+    ingressClass:
+      enabled: true
+      isDefaultClass: true
+      name: traefik
+    api:
+      dashboard: false
+    ingressRoute:
+      dashboard:
+        enabled: false
+    providers:
+      kubernetesCRD:
+        enabled: true
+      kubernetesIngress:
+        enabled: true
+      kubernetesGateway:
+        enabled: false
+    accessLog:
+      enabled: true
+      format: json
+    ports:
+      web:
+        expose:
+          default: true
+        exposedPort: 80
+      websecure:
+        expose:
+          default: true
+        exposedPort: 443
+    service:
+      enabled: true
+      spec:
+        type: LoadBalancer
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 256Mi
