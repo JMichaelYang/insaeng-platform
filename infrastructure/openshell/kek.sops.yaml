@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: openshell-credential-kek
+    namespace: openshell
+type: Opaque
+stringData:
+    key-encryption-key: ENC[AES256_GCM,data:stHIu5FsOO9akOP4GO5p/PXD3s0rR61X9yTrbRAR7UU8s7gSoqDglb2duLc=,iv:fCBQrPDVyu582+RcgKcl2DQKe1FAXMpY57CpSKo3gXc=,tag:VyM9SEKdSS6QY7J69/cLdg==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBHazdqcVpHQmhjTm5Pbjc1
+            V282d0hMRDdwYUcwSWNrcmFNRllpMCtMcEZVCndOOGVaNDFXQ0pTTWlNNFY3Qkhp
+            Qm5tbmFBYmk1c2poalpGeVdWOHpxbEkKLS0tIFZjaDJubFBNdnlKTmJ2bEhSVGZ5
+            YnpGNHBES3AzRERqSDJtRzR0S0hBeDgKQGDokc1DNyfF+rW5uDyIl9loMdhCJkd6
+            S9CqO7ZEBU6k/eCd3XgMwEIrbfFuvJ/c8n35IPiq3TBpXQyPjSxyJw==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1fdkxwqdshxqqc72q2yqj97fqza2vut8cd75q48sdh0afykjgnyrqwxc20q
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-03T04:21:26Z"
+    mac: ENC[AES256_GCM,data:7OmyR8LyDeVfiqAwSyeVSfhuAlYWzssKTfMxZBOszQIOH+Kov/G6GSHjP1G0+0ZtXnu+uvj8ioqVEXLXsDvObTgRgM93CeMwpxruzEdCuifMym2syZLmdi50deK4lM3EKR9MJPYR3W7Cwdl8b2RxgXLmKH9Rs4eFJUxu4IevcHg=,iv:wYiOlXWdTNiNvWjnfzSTXo86Wjr0m1IilRQtKboMJk4=,tag:72ayU9emCad8cgQQCWuItg==,type:str]
+    version: 3.13.3
