@@ -6,3 +6,4 @@ resources:
   - cert-manager.yaml
   - cloudnative-pg.yaml
   - postgres.yaml
+  - agent-sandbox.yaml
