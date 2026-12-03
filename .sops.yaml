@@ -1,0 +1,4 @@
+creation_rules:
+  - path_regex: .*\.sops\.ya?ml$
+    encrypted_regex: ^(data|stringData)$
+    age: age1fdkxwqdshxqqc72q2yqj97fqza2vut8cd75q48sdh0afykjgnyrqwxc20q
