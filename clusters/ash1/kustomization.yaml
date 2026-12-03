@@ -7,3 +7,4 @@ resources:
   - cloudnative-pg.yaml
   - postgres.yaml
   - agent-sandbox.yaml
+  - openshell.yaml

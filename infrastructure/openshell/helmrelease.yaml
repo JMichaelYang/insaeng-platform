@@ -1,0 +1,44 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: openshell
+  namespace: openshell
+spec:
+  interval: 1h
+  timeout: 10m
+  releaseName: openshell
+  chartRef:
+    kind: OCIRepository
+    name: openshell
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    remediation:
+      retries: 3
+  values:
+    gateway:
+      image:
+        tag: 0.1.11
+        digest: sha256:bd9d96fe8c9dd178028e74a99f9212fc00098123bae238a25d340ad9426b646e
+    supervisor:
+      image:
+        tag: 0.1.11
+        digest: sha256:32be028b0d174e7e2144d3c373ff7b377110f2ed6456c51a2fbd0d66f5365820
+    sandboxRuntime:
+      image:
+        tag: 0.1.11
+        digest: sha256:bb4acf54be4389e49bd51da83d6dbbd2c37e4ef889fc8e5b961f57179b7a77ae
+    sandbox:
+      image:
+        repository: nvcr.io/nvidia/base/ubuntu
+        tag: "24.04"
+        digest: sha256:8b39ffabffe34dbd03644f0d92e82587681bca5ced1cf762a9c9d6523e177b17
+    server:
+      dataStorageSize: 1Gi
+      workspaceDefaultStorageSize: 1Gi
+      credentialStorage:
+        existingSecret: openshell-credential-kek
+      drivers:
+        kubernetes:
+          allowDriverConfig: true
