@@ -4,3 +4,4 @@ resources:
   - flux-system
   - traefik.yaml
   - cert-manager.yaml
+  - cloudnative-pg.yaml
