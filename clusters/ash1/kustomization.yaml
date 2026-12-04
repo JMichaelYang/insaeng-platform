@@ -10,3 +10,4 @@ resources:
   - agent-sandbox.yaml
   - openshell.yaml
   - image-automation.yaml
+  - auth-crds.yaml
