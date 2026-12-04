@@ -13,3 +13,4 @@ spec:
       port: {{ .Values.service.port }}
       targetPort: http
       protocol: TCP
+
