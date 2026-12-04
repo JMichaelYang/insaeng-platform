@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: flux-deploy-key
+    namespace: flux-system
+type: Opaque
+stringData:
+    identity: ENC[AES256_GCM,data:2aRTs4pEUEat+uC4A69mFPu5IDbnbvgzxKMQkRqEpDp9UN/lH+LIj7ptNIaOMj5SvkQ2YWFA8yJOAyKRvHI8b1Wx+/lYmGvqWOVDAcuZCz3qhBNqUcAw5GxKb87fXjUOz6jSizIy6MY4psr/oiDrcPanJxj/u+CVOBRSB4/7fpZUmAm9XtsDh0eQ9YhZP87EQSmYuJcQWQMDgsOQUOOktg8jb/kQW0iGvC5SPCjg1JItLBNlj3DAsPkPgf/Zh8CgoR/oXTrDpZ6icBnq0LAAAVfMSRZy3oaGt9cDXVqTVRG4xHVDwoxlnWTdr3cEWJ2hmI1Z0ZpYdepIsTmkDRc2z6ReToXyq/sSzzRNOdqHz+AD/RzNywGEUEPfTx1mHYUFfmt6PS+VQHCtoac5+LxMK/G3fXwbqf+7QXsT+6ojAhNxb9jB5OATA35S+Oy10RZ4/Z3C+0g9VxlHVk23WwQh600rbyG1ZIDXf4YctTD2QNSfFUwPne7c9aOpRBPJ3kFdNi+LqrHQnSy9fb2qqbxk590MM4q+89U4jWkv,iv:qK8nXmDsM0jptGPm8hiktl2V7bQV8xltYL1HpMh5jeI=,tag:USlPTGhGmyf6F6OmtEZuuQ==,type:str]
+    identity.pub: ENC[AES256_GCM,data:l25PpopaA7g9Q6g7dDHrO7wkcTv6GTKSWvRivAwTTJgx+7Yldgz+yY1LX7fhWBNwZSgDX+NfIK7NflR3F66NxFBLtxY1yFVoR6p/32pK6aXyZnxfNkFhUcZotuchRIEnxS13tXO22w==,iv:9M2OfYr+07zhGbmX+1MjXad9J+iidDs4X1eKOSuKwRg=,tag:H1QrMtueHztQ9G7IPoTf1w==,type:str]
+    known_hosts: ENC[AES256_GCM,data:ySsFcWbfwGkRYzRrMarR73IRsQBq9F9mUpuQ+lVuE7d1T0L4mdAd0R9hx6S2qDXaq6Pgo1yQkkf90lk3qBQT7IZqavuARCEx81J9s60r5XLGT8Kb6jIWx47XQD9AxlhClSa3Hlux5CBaT+nA7vdDuTVWH/aQWdDlA8yTdXT8NN4IIYtALYRLc8Yy3g1MixcPEUsiC1wEY3f+IusiCpqQGiSN/jLv7CpDB1h3IVPsC8J73dyu6SNqVudx5hHAKJh4Zwvcdlg8chP9fQXrOjhCtpxgHkRE4TDJXt04EGAnlrYO8FJUW1VYhAdy+0EUTsg+dNQ7xBEC8gO843mmg+GM4lpa0K6kICrYuIfLDhuw0nyQEE2bBrcCV3iVSbX6s3GcyY4h2KL7zZfPn9W2kXKdDTR23GtwKElVdToy9PzIWlrXDJq7Qf+rEMac2vaYLH83ObFOFCzDdQL5SmnW8MhhpEHPmqCr6T4rYPqWwGh8UmaxG5KelmGzbZfZFB78MiUZYPnCbXNop2WhvpO8gMGMWhGyuHAMOEAwmGTVgoutRDAPcKdoZZy5H8t2ALoDfCNub6/N10PYnogv15c0U3UWsRYtMipDRBnmbABeA/MvzTL0s91DNBr0aWalcbbjeIikFelD0Idhk3QMlm51Hh7brYjxMrLjy0glHixZiFXsZNnjhJdyJUb9tziaFmvNIF+pKl0p/SVGY/79afeTKpyK/fEisYSVq9OSEjYGtP1dJGI9XiQ6dX1lExnex+mZAFWtH67i2KDLypX69yOijBjeeUqnfP+b2aspXMew2ugphK1dK0qkvavP2olh9WaRvJfqrAwHStDX2SuixOC/bBtxB3DaoEgYCp45i6g2AJb+aEmCOO3oL43mGoFDUnaWRy9EBXHRd184FX/o+drTfinVSzseYXlCstgzcs0jE1coRma/wbZpf/9iPct5NDSnogpw33tI9inZRUteiY7zdYw/EkV8flt4EL7GfMa0MgRXiTbtRRnRU9zR5Gz2qsCU0J+2iOxkoZNSJtVnQzgb5AmDpEuvvwCy78A6EcUkiEUJPf7i5TmbamB254HOBdvoi3UdLEdRCUnEEXJ7OUHr,iv:oW5gytZyWAikTu1juS4dTFL9DviF09Y41JoNfa4awqA=,tag:o5MarnutV8Z/7F4mTaCnIA==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBoL3BmL0hCUEF0a3FZQVdN
+            ckNzNFQ2WE5tTWFoMTlkVXNCUmRlc25oZUhnCjBRM0ZHK0RyNFVPaHVxcGJDSFh2
+            ejNrTTh0S2dPWlRVbkRDTWpxa1BTM2MKLS0tIHJKNHFoRTJ2KzRsaDJZNGh0am01
+            MVpPUFhiU05vbVVwbHBGQWg2TGROUDAKyUBoKTaADAiHzO0MfVAX9fRgUwBQ8HVO
+            aIwpez0HAlVXcNtwWYKyVkahWqTYMwACCCoFbRk1ejjOL5Z/4wVLPg==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1fdkxwqdshxqqc72q2yqj97fqza2vut8cd75q48sdh0afykjgnyrqwxc20q
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-04T17:41:53Z"
+    mac: ENC[AES256_GCM,data:WWq45xIbqUHLR61bEvPCVeA571ly3Z+GEr2yGQuej8P7jzGqkSzy635Mfv5ouVtSLeQKFzyEhL8vDOk4ngaqTPEnFuAQeiO5hkGOwgs44XJOJ3hQHqpDkrYhX6XoKkkTEdkT/0RBP+7Q+/OsXjOljxwa6biCXioG6yj9IOkPBH0=,iv:5XoStQaHpXkBjKGIKr83GlacAkkwvsY/EESANu7k6kQ=,tag:vmIYhVINZXfGPVZX09Q5Rw==,type:str]
+    version: 3.13.3

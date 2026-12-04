@@ -9,3 +9,4 @@ resources:
   - postgres.yaml
   - agent-sandbox.yaml
   - openshell.yaml
+  - image-automation.yaml
