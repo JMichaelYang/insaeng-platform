@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: flux-github-app
+    namespace: flux-system
+type: Opaque
+stringData:
+    githubAppID: ENC[AES256_GCM,data:bVwRFvRcLQ==,iv:o1r+0bJBpy/gv374cwEFGK++NEzojEMNV+/TBuObM7g=,tag:pZnj31OXfkGIlsbCnaWRfQ==,type:str]
+    githubAppInstallationID: ENC[AES256_GCM,data:8kc86yLRsFIo,iv:DIrFjdWSpc0ojiseXCrLuulNngU3MDiUfCCZuK+M5s8=,tag:uBigINXB99tZ/DuqkbDtvA==,type:str]
+    githubAppPrivateKey: ENC[AES256_GCM,data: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,iv:U5I8bw7JEY8Dd+ehsmodD1U+oMucI52CpzdjjC53IeE=,tag:9p3Dyq+GTEHzeevKPOpU+w==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBLbkZtRGZuZU5SZHhqOWE0
+            RmJHRmUrQzNBSzhHRHN3TVhDREg4dVpvbEF3CmowYVlEbWhOaEllRkhxc0NCZGMz
+            Z3IzdHNMb1A1WnE5ODVtNURaWGtVY1kKLS0tIDhJUlJudkRLMWtadWNWM25aSXcw
+            OURhdVJkUjdBdFJEWUZyTmVCZk12ZEUK8xoo1FMMZSvouMWPHgzmTrYhI5/C/9ub
+            TSeUAkxHUhqnNdH0bL8QAgllWXGMwFyOafpEM2N0DqrBvIRCs4pJQQ==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1fdkxwqdshxqqc72q2yqj97fqza2vut8cd75q48sdh0afykjgnyrqwxc20q
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-04T18:19:00Z"
+    mac: ENC[AES256_GCM,data:Lpcv5PkkECjVY+qZSw+jzED1akLNtmvEU3IOvd/anFTDQGUlPsF0HyzWxsFm6XDDgcIwsRDAcvRdv5GXkZt3hbZ62/FIcDX1nkD0iN421j7bGbmLW/v2PVsAnxbaDmFSGRm5Jck5F/5CTgnaxXLNHOp+JT13b/a7zAzcSx85gYw=,iv:c+MhD7NE49f79cyc13bajkRnbc5AUGsiA0GKAUVrVk4=,tag:joTekzpkjXJ3JhMCGftoEQ==,type:str]
+    version: 3.13.3

@@ -1,0 +1,12 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: insaeng-platform-write
+spec:
+  interval: 10m
+  url: https://github.com/my-insaeng/insaeng-platform
+  ref:
+    branch: main
+  provider: github
+  secretRef:
+    name: flux-github-app
