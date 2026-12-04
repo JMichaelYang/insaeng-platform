@@ -4,6 +4,7 @@ resources:
   - flux-system
   - traefik.yaml
   - cert-manager.yaml
+  - cert-issuers.yaml
   - cloudnative-pg.yaml
   - postgres.yaml
   - agent-sandbox.yaml
