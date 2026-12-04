@@ -4,8 +4,9 @@ metadata:
   name: insaeng-platform-write
 spec:
   interval: 10m
-  url: ssh://git@github.com/my-insaeng/insaeng-platform
+  url: https://github.com/my-insaeng/insaeng-platform
   ref:
     branch: main
+  provider: github
   secretRef:
-    name: flux-deploy-key
+    name: flux-github-app
