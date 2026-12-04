@@ -18,7 +18,7 @@ spec:
     type: kubernetes
   sync:
     kind: GitRepository
-    url: https://github.com/JMichaelYang/insaeng-platform
+    url: https://github.com/my-insaeng/insaeng-platform
     ref: refs/heads/main
     path: clusters/ash1
   kustomize:
