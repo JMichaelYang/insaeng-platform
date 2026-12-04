@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: auth-db
+    namespace: postgres
+type: kubernetes.io/basic-auth
+stringData:
+    username: ENC[AES256_GCM,data:AQMayA==,iv:XNqKSD/QKz7YpNhu8VDWV7aHplLOjYdAtY0mxfNlCDw=,tag:z6e3bgmPBXfTFsUC8AeD1w==,type:str]
+    password: ENC[AES256_GCM,data:dRNZBK1oywCtBQIHLvLmK1aCm5Ep3NLthGY/TULRPT86EhaUUzAcog==,iv:7ddbGiKhKx6Vdv4CppLmoMvRyervVNXxEtlU/smsa4E=,tag:5i591Hxjdh/IsXNgHhM4sQ==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB6YXNCazNxREUzS2lXelZM
+            RHNqN1RsK0xhZVlNYjdIVWxoT2R5UmJZV0VrCmNpUUZIZXBWQW9GWFFKRkg3dVd0
+            cTcrY3lOTkdGSDRabjBhSzloU0tqOW8KLS0tIG9QWDVNY2ttbHppaTlvRDVaaXhP
+            ck5ESHYrRUJsOUV0TVNRVkpsWkxuWEEKNdNrr0/FmyCkVjXOnvtFapr3iQ4cFbU7
+            RMJVKO71xjj9OnHxZh2Ume2bVaBinkD3IE0SNt3eVuh1R3P8RctxtQ==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1fdkxwqdshxqqc72q2yqj97fqza2vut8cd75q48sdh0afykjgnyrqwxc20q
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-03T13:56:00Z"
+    mac: ENC[AES256_GCM,data:KfQRPeET7I8RBm3fEK9Gs2wynwTBAScpVsS9s2GyN+gshu1GkyWORVMUwzv6y0KSH4tuRa3d0R4v6IeuljDWODqVrPtB4qYr9z5ef3yVC1igyAAOtqUsZz72KemsHBudl42IIwHU7nQAR5uRAR6Xdx5RXKmjx+gKUFKKoX7R4oA=,iv:KtP03Z2AjIuuWeeARMHoARfbPtQiX6xUvruEWzKpfFo=,tag:2A9VWP8xNGwfmfKAS905hQ==,type:str]
+    version: 3.13.3
