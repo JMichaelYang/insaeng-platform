@@ -1,0 +1,5 @@
+apiVersion: v2
+name: service
+description: Deploys an insaeng service image that follows the runtime contract.
+type: application
+version: 0.1.0
