@@ -1,0 +1,119 @@
+name: chart
+
+on:
+  pull_request:
+    paths:
+      - charts/**
+      - .github/workflows/chart.yml
+  push:
+    branches: [main]
+    paths:
+      - charts/**
+      - .github/workflows/chart.yml
+
+permissions: {}
+
+concurrency:
+  group: chart-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: true
+
+env:
+  HELM_VERSION: v4.3.2
+  KUBECONFORM_VERSION: 0.8.0
+  KUBECONFORM_SHA256: 9bc2bffbf71f261128533edaf912153948b7ff238f9a531ae6d34466ec287883
+
+jobs:
+  chart:
+    name: chart
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+        with:
+          version: ${{ env.HELM_VERSION }}
+          checksum-policy: required
+      - name: Install kubeconform
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="kubeconform-linux-amd64.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$archive" \
+            "https://github.com/yannh/kubeconform/releases/download/v${KUBECONFORM_VERSION}/${archive}"
+          echo "${KUBECONFORM_SHA256}  $RUNNER_TEMP/$archive" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/bin"
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP/bin" kubeconform
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Lint and validate charts
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          charts=(charts/*/)
+          if [[ ${#charts[@]} -eq 0 ]]; then
+            echo "::error::no charts found under charts/"
+            exit 1
+          fi
+          for chart in "${charts[@]}"; do
+            chart="${chart%/}"
+            values=("$chart"/ci/*-values.yaml)
+            if [[ ${#values[@]} -eq 0 ]]; then
+              echo "::error file=$chart/Chart.yaml::$chart has no ci/*-values.yaml files"
+              exit 1
+            fi
+            for value in "${values[@]}"; do
+              echo "::group::$chart with $value"
+              helm lint --strict "$chart" -f "$value"
+              helm template t "$chart" -f "$value" | kubeconform -strict -summary
+              echo "::endgroup::"
+            done
+          done
+
+  version-bump:
+    name: version-bump
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Require a version bump for changed charts
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          chart_version() {
+            sed -n 's/^version:[[:space:]]*//p' | head -n 1 | tr -d "\"' \r"
+          }
+          base="$(git merge-base "$BASE_SHA" HEAD)"
+          mapfile -t names < <(git diff --name-only "$base" HEAD -- charts/ | awk -F/ 'NF > 2 { print $2 }' | sort -u)
+          status=0
+          for name in "${names[@]}"; do
+            chart="charts/$name"
+            if [[ ! -f "$chart/Chart.yaml" ]]; then
+              echo "$chart was removed"
+              continue
+            fi
+            if ! git cat-file -e "$base:$chart/Chart.yaml" 2>/dev/null; then
+              echo "$chart is new"
+              continue
+            fi
+            old="$(git show "$base:$chart/Chart.yaml" | chart_version)"
+            new="$(chart_version < "$chart/Chart.yaml")"
+            if [[ "$old" == "$new" ]]; then
+              echo "::error file=$chart/Chart.yaml::$chart changed but its version is still $new; bump version in $chart/Chart.yaml"
+              status=1
+            else
+              echo "$chart version $old -> $new"
+            fi
+          done
+          exit "$status"
